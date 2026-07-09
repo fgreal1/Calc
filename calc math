@@ -1,0 +1,73 @@
+print("Calc\n") 
+print("Press 0 to stop adding and subtracting, and 1 to stop multiplying or dividing.")
+user_math = input("What operation do you want to do?\n").lower() 
+
+def add():
+    add_list = []
+    while True:
+        user_add = int(input("Whats the next number do you want to add?\n"))
+        add_list.append(user_add)
+        if user_add == 0:
+            break
+            
+    Final_sum = 0
+    for value in add_list:
+        Final_sum += value
+    print(f"The Final Sum is {Final_sum}")
+
+def sub():
+    subs = int(input("What number do you want to subtract from?\n"))
+    Final_sub = subs
+    sub_list = []
+    while True:
+        user_sub = int(input("Whats the next number do you want to subtract?\n"))
+        sub_list.append(user_sub)
+        if user_sub == 0:
+            break
+            
+    for value in sub_list:
+        Final_sub -= value
+    print(f"The Final value of the difference is {Final_sub}")
+
+def multiply():
+    multi_list = []
+    while True:
+        user_multi = int(input("Whats the next number do you want to multiply?\n"))
+        if user_multi == 1: 
+            break
+        multi_list.append(user_multi)
+            
+    Final_product = 1
+    for value in multi_list:
+        Final_product *= value
+    print(f"The Final Product is {Final_product}")
+
+def divide():
+    divs = int(input("What number do you want to divide?\n"))
+    Final_div = divs
+    div_list = []
+    while True:
+        user_div = int(input("Whats the next number do you want to divide by?\n"))
+        if user_div == 1:
+            break
+        
+        if user_div == 0:
+            print("Cannot divide by zero!")
+            continue
+        div_list.append(user_div)
+            
+    for value in div_list:
+        Final_div /= value
+    print(f"The Final value of the division is {Final_div}")
+
+
+if user_math == "add" or user_math == "addition" or user_math == "+":
+    add()
+elif user_math == "sub" or user_math == "subtraction" or user_math == "-":
+    sub()
+elif user_math == "multiply" or user_math == "multiplication" or user_math == "*" or user_math == "x":
+    multiply()
+elif user_math == "divide" or user_math == "division" or user_math == "/" or user_math == "%":
+    divide()
+else:
+    print("Invalid operation chosen.")
